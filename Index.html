@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown to June 22, 2027</title>
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+background: linear-gradient(135deg, #0f172a, #1e1b4b);
+color: #ffffff;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.container {
+text-align: center;
+max-width: 800px;
+width: 100%;
+}
+
+h1 {
+font-size: 2.5rem;
+margin-bottom: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+background: linear-gradient(to right, #38bdf8, #818cf8);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+font-size: 1.1rem;
+color: #94a3b8;
+margin-bottom: 40px;
+}
+
+.countdown-wrapper {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 20px;
+margin-bottom: 40px;
+}
+
+.time-box {
+background: rgba(255, 255, 255, 0.05);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(255, 255, 255, 0.1);
+border-radius: 16px;
+padding: 25px 10px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+transition: transform 0.3s ease;
+}
+
+.time-box:hover {
+transform: translateY(-5px);
+border-color: rgba(56, 189, 248, 0.4);
+}
+
+.number {
+font-size: 3.5rem;
+font-weight: 700;
+line-height: 1;
+margin-bottom: 5px;
+color: #f8fafc;
+}
+
+.label {
+font-size: 0.85rem;
+text-transform: uppercase;
+letter-spacing: 2px;
+color: #38bdf8;
+font-weight: 600;
+}
+
+.expired-message {
+font-size: 3rem;
+font-weight: bold;
+color: #34d399;
+display: none;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 600px) {
+h1 {
+font-size: 1.8rem;
+}
+.countdown-wrapper {
+grid-template-columns: repeat(2, 1fr);
+gap: 15px;
+}
+.number {
+font-size: 2.5rem;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1 id="title">The Countdown is On</h1>
+<p class="subtitle">Until June 22, 2027</p>
+
+<div id="countdown" class="countdown-wrapper">
+<div class="time-box">
+<div id="days" class="number">00</div>
+<div class="label">Days</div>
+</div>
+<div class="time-box">
+<div id="hours" class="number">00</div>
+<div class="label">Hours</div>
+</div>
+<div class="time-box">
+<div id="minutes" class="number">00</div>
+<div class="label">Minutes</div>
+</div>
+<div class="time-box">
+<div id="seconds" class="number">00</div>
+<div class="label">Seconds</div>
+</div>
+</div>
+
+<div id="expired" class="expired-message">
+The wait is over! 🎉
+</div>
+</div>
+
+<script>
+// Set the target date: June 22, 2027 00:00:00
+const targetDate = new Date("June 22, 2027 00:00:00").getTime();
+
+function updateCountdown() {
+const now = new Date().getTime();
+const difference = targetDate - now;
+
+// If the countdown is finished
+if (difference < 0) {
+clearInterval(countdownInterval);
+document.getElementById("countdown").style.display = "none";
+document.getElementById("title").style.display = "none";
+document.getElementById("expired").style.display = "block";
+return;
+}
+
+// Time calculations for days, hours, minutes, and seconds
+const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+// Display the results, padding with a leading zero if under 10
+document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+}
+
+// Run the function immediately so there's no 1-second delay on load
+updateCountdown();
+
+// Update the countdown every 1 second
+const countdownInterval = setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
